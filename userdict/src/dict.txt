@@ -95,20 +95,5 @@ android/-1
 *byście/1
 muzeów/2
 
-; Word breaks
-maks&imum
-maks&im{a,ów,om,ami,ach}
-s&itar
-s&itar{a,ze,ry,rów}
-s&irtaki
-s&ilos
-s&ilos{u,ie,owi,ach,ami,em,y,ów}
-s&idney
-s&idney{a,em,ami,ach,u,owi}
-przed&zawał*
-nad&ż*
-skąd&że
+; Preserve the capital K distinction in Kasim. G2P sees lowercase input.
 Kas&im*
-korn&w*
-śród&z*
-mur&zasichl*
