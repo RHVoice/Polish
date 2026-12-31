@@ -95,12 +95,6 @@ altruizm/2
 co/1
 to/1
 android/2
-*byśmy/1
-*byście/1
-*{li,ły}byśmy/-4
-*{li,ły}byście/-4
-{szli,szły,schli,schły}byśmy/1
-{szli,szły,schli,schły}byście/1
 muzeów/2
 
 ; Preserve the capital K distinction in Kasim. G2P sees lowercase input.
