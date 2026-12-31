@@ -75,10 +75,12 @@ quo=kfo
 (qu=kf)iz*
 quorum=kforum
 pro(śb=źb)*
+pró(śb=źb)*
 pró(śb=śp)
 s(i=j)esick*
+; Without siestr*, so siestrzan and Siestrzeń keep soft s
 s(i=j)est
-s(i=j)est{a,y,ę,o,ą,om,ami,ach}
+s(i=j)est{a,ą,e,ę,k,n,o,u,y}*
 s(i=j)eście
 
 ; Stress overrides
