@@ -72,17 +72,19 @@ pfron=pefron
 a(qu=kf)*
 qui=kfi
 quo=kfo
+(qu=kf)iz*
 quorum=kforum
 pro(śb=źb)*
-pró(śb=źp)*
+pró(śb=śp)
 s(i=j)esick*
-s(i=j)est*
+s(i=j)est
+s(i=j)est{a,y,ę,o,ą,om,ami,ach}
 s(i=j)eście
 
 ; Stress overrides
-fizyka/2
-matematyka/2
-polonistyka/2
+fizyka/-3
+matematyka/-3
+polonistyka/-3
 języki/2
 Mateusz/2
 napoić/2
@@ -90,9 +92,13 @@ Tadeusz/2
 altruizm/2
 co/1
 to/1
-android/-1
+android/2
 *byśmy/1
 *byście/1
+*{li,ły}byśmy/-4
+*{li,ły}byście/-4
+{szli,szły,schli,schły}byśmy/1
+{szli,szły,schli,schły}byście/1
 muzeów/2
 
 ; Preserve the capital K distinction in Kasim. G2P sees lowercase input.
