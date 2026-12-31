@@ -84,9 +84,30 @@ s(i=j)est{a,ą,e,ę,k,n,o,u,y}*
 s(i=j)eście
 
 ; Stress overrides
-fizyka/-3
-matematyka/-3
-polonistyka/-3
+; The last syllable: arcy-, eks-, wice- before a word of one syllable, and others.
+arcyleń/3
+arcyłgarz/3
+arcyłotr/3
+arcymag/3
+arcymistrz/3
+arcytwór/3
+arcywieszcz/3
+arcywróg/3
+eksmąż/2
+eksmistrz/2
+ekskról/2
+wicekról/3
+wicemistrz/3
+wicemiss/3
+wiceszef/3
+wicewójt/3
+ahoj/2
+ojej/2
+psiakrew/2
+kaput/2
+aperitif/4
+exposé/3
+seksapil/3
 języki/2
 Mateusz/2
 napoić/2
