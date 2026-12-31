@@ -1,4 +1,6 @@
-; ten plik słownika zapewnia poprawny odczyt starożytnej greki przez polskie głosy syntezatora RhVoice dla modułu polskiego w wersji 21 lub nowszej 
+;ten plik słownika zapewnia poprawny odczyt starożytnej greki przez polskie głosy syntezatora RhVoice dla modułu polskiego w wersji 22 i nowszych, choć może być także użyty w wersji 21
+;ta wersja słownika zawiera rozbudowane reguły służące do poprawy wymowy joty w zależności od akcentowego kontekstu występowania tej litery
+
 ;poniższe siedem wpisów ma na celu zapewnienie wypowiadania nazwy greckich samogłosek nie posiadających diakrytyk, co jest pomocne podczas korzystania z notacji matematycznej i fizycznej; aby greckie litery w takich zapisach były czytane poprawnie nie mogą się łączyć z innym tekstem np. między oznaczeniem tg a oznaczeniem alfa musi znajdować się odstęp
 ; w rzadkich sytuacjach, gdy użytkownik będzie miał potrzebę pracy z tekstem greckim nie posiadającym diakrytyk (np. tekst z manuskryptów majuskułowych lub z aparatu krytycznego) to dla uzyskania prawidłowego odczytu można przed tymi siedmioma wpisami wstawić znaki średnika (;) - taka zmiana dotyczy tylko trybu ciągłego odczytu, bo tryb literowania działa poprawnie niezależnie od poniższych wpisów
 α=alfa
@@ -8,7 +10,9 @@
 ο=omikron
 υ=ypsylon
 ω=omega
-; Poniższe wpisy umożliwiają poprawny odczyt dyftongów oraz niektórych kombinacji liter zmieniających ich standardową wymowę
+
+; Uwaga! wpisów pojawiających się od tego miejsca do końca pliku nie należy zmieniać, bo grozi to utratą prawidłowego odczytu starożytnej greki
+;Poniższe wpisy umożliwiają poprawny odczyt dyftongów oraz niektórych kombinacji liter zmieniających ich standardową wymowę
 (αἱ=haj)*
 (αἵ=haj)*
 (αἳ=haj)*
@@ -121,3 +125,61 @@
 (Ὣι=Ho)*
 (Ὧι=Ho)*
 ξ=ks&i
+
+;poprawa wymowy jot (dodana w wersji 22):
+;I. gdy dwie joty sąsiadują ze sobą
+*{ι,ί,ί,ὶ,ῖ,ἰ,ἴ,ἲ,ἶ,ἱ,ἵ,ἳ,ἷ,ϊ,ΐ,ΐ,ῒ,ῗ}&{ι,ί,ί,ὶ,ῖ,ϊ,ΐ,ΐ,ῒ,ῗ}*
+;II. gdy po jocie występuje ypsylon
+*{ι,ί,ί,ὶ,ῖ,ἰ,ἴ,ἲ,ἶ,ἱ,ἵ,ἳ,ἷ,ϊ,ΐ,ΐ,ῒ,ῗ}&{υ,ύ,ύ,ὺ,ῦ,ϋ,ΰ,ΰ,ῢ,ῧ}*
+;III. poprawa odczytu jot nie należących do dyftongów, znajdujących się przed samogłoską - poniższe reguły dotyczą sytuacji gdy albo jota albo ta następująca po niej samogłoska mają akcent
+;mowa o jotach nie należących do dyftongów, dlatego na początku każdej z reguł potrzebne jest umieszczenie zbioru spółgłosek; osobno wyodrębnione są spółgłoski zawierające dźwięk s który wraz z następującą po niej jotą dawałby dźwięk ś - dla tych spółgłosek potrzebne było dodanie separatora &
+;1) gdy nieakcentowana jota po spółgłosce a przed samogłoską z akcentem (tu mało warunków gdyż tuż po jocie występuje akcentowana samogłoska, czyli nie może to być element dyftongu)
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ι=ij){ά,ὰ,ᾶ,ᾴ,ᾲ,ᾷ,ά,έ,ὲ,έ,ή,ὴ,ῆ,ῄ,ῂ,ῇ,ή,ό,ὸ,ό,ώ,ὼ,ῶ,ῴ,ῲ,ῷ,ώ}*
+*{ξ,σ,ψ}&(ι=ij){ά,ὰ,ᾶ,ᾴ,ᾲ,ᾷ,ά,έ,ὲ,έ,ή,ὴ,ῆ,ῄ,ῂ,ῇ,ή,ό,ὸ,ό,ώ,ὼ,ῶ,ῴ,ῲ,ῷ,ώ}*
+;2) gdy jota z akcentem po spółgłosce a przed samogłoską
+;tutaj samogłoska występująca po akcentowanej jocie może być pierwszym elementem dyftongu – wykorzystanie jej przez reguły dla joty powodowałoby rozdzielenie czytania dyftongu; dlatego potrzebne jest wprowadzenie wariantów  zależności od tego co występuje po jocie
+;poniżej reguły w następującej sekwencji: a) akcentowana jota, samogłoska kończąca wyraz, b) akcentowana jota, dyftong którego drugim elementem jest kolejna jota, c) akcentowana jota, dyftong, którego drugim elementem jest ypsylon (z wyjątkiem dyftongu omikron ypsylon), d) akcentowana jota, dyftong omikron ypsylon, e) akcentowana jota, samogłoska, spółgłoska (z wyjątkiem gammy bo dodanie gammy do tych reguł mogłoby psuć odczyt gammy jako n przed gammą, kappą, ksi, chi)
+;jota z akutusem z zakresu grecki rozszerzony
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ε,η,ο,ω}ι*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ε,η}(υ=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij)(ου=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+*{ξ,σ,ψ}&(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{ξ,σ,ψ}&(ί=ij){α,ε,η,ο,ω}ι*
+*{ξ,σ,ψ}&(ί=ij){α,ε,η}(υ=u)*
+*{ξ,σ,ψ}&(ί=ij)(ου=u)*
+*{ξ,σ,ψ}&(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+;jota z akutusem z zakresu grecki podstawowy
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ε,η,ο,ω}ι*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ε,η}(υ=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij)(ου=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+*{ξ,σ,ψ}&(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{ξ,σ,ψ}&(ί=ij){α,ε,η,ο,ω}ι*
+*{ξ,σ,ψ}&(ί=ij){α,ε,η}(υ=u)*
+*{ξ,σ,ψ}&(ί=ij)(ου=u)*
+*{ξ,σ,ψ}&(ί=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+;jota z grawisem
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ὶ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ὶ=ij){α,ε,η,ο,ω}ι*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ὶ=ij){α,ε,η}(υ=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ὶ=ij)(ου=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ὶ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+*{ξ,σ,ψ}&(ὶ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{ξ,σ,ψ}&(ὶ=ij){α,ε,η,ο,ω}ι*
+*{ξ,σ,ψ}&(ὶ=ij){α,ε,η}(υ=u)*
+*{ξ,σ,ψ}&(ὶ=ij)(ου=u)*
+*{ξ,σ,ψ}&(ὶ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+;jota z cirkumfleksusem
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ῖ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ῖ=ij){α,ε,η,ο,ω}ι*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ῖ=ij){α,ε,η}(υ=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ῖ=ij)(ου=u)*
+*{β,γ,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ῤ,ῥ,τ,φ,χ}(ῖ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
+*{ξ,σ,ψ}&(ῖ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}
+*{ξ,σ,ψ}&(ῖ=ij){α,ε,η,ο,ω}ι*
+*{ξ,σ,ψ}&(ῖ=ij){α,ε,η}(υ=u)*
+*{ξ,σ,ψ}&(ῖ=ij)(ου=u)*
+*{ξ,σ,ψ}&(ῖ=ij){α,ᾳ,ε,η,ῃ,ο,ω,ῳ}{β,δ,ζ,θ,κ,λ,μ,ν,π,ρ,ς,τ,φ,χ}*
